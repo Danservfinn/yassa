@@ -1,0 +1,46 @@
+# Yassa — refuse to track anything that could leak secrets, the keel, or private state.
+# (This is a sanitized framework repo; these patterns guard forks that add real deployment files.)
+
+# --- credentials / secrets ---
+*.env
+.env*
+*secret*
+*credential*
+credentials/
+*token*
+*.key
+*.pem
+id_rsa*
+*.cookie
+
+# --- the held-out evaluator keel (NEVER commit) ---
+golden_sets/
+golden-set/
+heldout/
+held-out/
+*.golden.json
+
+# --- live run state, audit logs, candidate/response bodies ---
+audit/
+runs/
+state/
+*.body
+*.complete
+flags/RUN_ENABLED
+flags/run_enabled*
+
+# --- live config (keep only *.example.* placeholders) ---
+model_pins.yaml
+llm_caps.yaml
+rsi_authority.json
+judge.yaml
+reward_weights.yaml
+!*.example.yaml
+!*.example.json
+
+# --- editor / OS noise ---
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+node_modules/

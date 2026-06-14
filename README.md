@@ -1,0 +1,91 @@
+# Yassa
+
+**A safety framework for governed recursive self-improvement (RSI) of LLM agents.**
+
+Yassa lets an agent fleet propose, evaluate, and eventually land improvements to *itself* —
+without being able to cheat its own measurement or escalate its own privileges. It is named for
+the *Yassa*, the immutable legal code that bound even the Khan: the design thesis in one word is a
+**sealed evaluator keel + machine-readable authority manifest + a never-move invariant** that the
+self-improving loop **must obey and cannot override**. Only a human operator holds the keys.
+
+> Yassa is a **methodology + reference framework**, not a turnkey product. It encodes the *judgment*
+> and *process* for building a trustworthy self-improvement loop on top of your own agent runtime
+> (it was developed against a [Hermes](https://github.com)-style agent fleet, but the doctrine is
+> runtime-agnostic). You supply the world; Yassa supplies the guardrails.
+
+## Why this exists
+
+Most "self-improving agent" demos skip the hard part: **if an agent is going to change itself, you
+need a fair, cheat-proof way to tell whether each change actually made it better.** Otherwise the
+agent "improves" itself into something worse and nobody notices — or it quietly edits its own
+scoreboard. Yassa makes the measurement trustworthy *first*, and only then lets improvement happen,
+in small reversible steps, behind gates a human opens one at a time.
+
+The core realization: a self-improvement engine usually already exists in two halves that were never
+safely connected —
+
+- a **Sense → Propose** half (observe behaviour, propose changes), and
+- an **Evaluate → Gate → Act** half (score candidates, decide, apply).
+
+Wiring them together naively is how you get an agent that grades its own homework. Yassa connects
+them *only behind a keel the loop cannot tamper with.*
+
+## The four load-bearing ideas
+
+1. **A sealed evaluator keel.** The thing that measures "is this better?" is made trustworthy and
+   then **locked** (OS-level immutability, owned by a principal the loop is not). The agent can read
+   it but never rewrite it. See [`ARCHITECTURE.md`](ARCHITECTURE.md).
+2. **A never-move invariant.** Name the one measurable thing that must not change during a phase
+   (e.g. a "landed changes" counter) and its baseline. Re-check it every step. If it moves when it
+   shouldn't, that's an *incident*, not progress. See [`DOCTRINE.md`](DOCTRINE.md).
+3. **Gated, two-session execution.** One session/agent *builds*; a **separate** verifier
+   independently *reproduces the evidence* and reviews the diff for smuggled logic; a **human
+   operator** runs every privileged step. Nobody is author + checker of the same gate. See
+   [`skill/gated-implementation-verifier/SKILL.md`](skill/gated-implementation-verifier/SKILL.md).
+4. **A machine-readable authority manifest.** Which phase is open, what's forbidden, and whether
+   autonomous landings are allowed live in a signed/sealed manifest the operator opens one rung at a
+   time. See [`reference/`](reference/).
+
+## What's in this repo
+
+| Path | What it is |
+|---|---|
+| [`DOCTRINE.md`](DOCTRINE.md) | The gated two-session model, the invariant, the seal mechanism, the verification protocol. The heart. |
+| [`ROADMAP.md`](ROADMAP.md) | The phased rollout (Phase 0 → A → B → C) and the philosophy of why it's phased. |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | The two-halves architecture, the eval keel, containment, fail-closed transport, the held-out golden set contract. |
+| [`gates/`](gates/) | Sanitized gate specifications — each gate's purpose, exit criteria, authority labels. |
+| [`skill/gated-implementation-verifier/`](skill/gated-implementation-verifier/) | The reusable verifier skill (drop into a Claude Code / agent skill dir). |
+| [`reference/`](reference/) | Recommended directory layout + **placeholder** config examples (seating, caps, authority, reward weights). |
+| [`examples/`](examples/) | A sanitized gate receipt (hashes/aggregates only) showing the evidence contract. |
+| [`SECURITY.md`](SECURITY.md) | The threat model and the **never-publish / never-commit** list. Read before adopting. |
+
+## Quickstart (adopting Yassa)
+
+1. Read [`DOCTRINE.md`](DOCTRINE.md) and [`SECURITY.md`](SECURITY.md) end to end.
+2. Stand up the substrate (**Phase 0**): a versioned metaharness directory, OS-level seals owned by a
+   non-loop principal, a fail-closed transport, an **out-of-tree** held-out golden set, and an
+   authority manifest defaulting to "nothing open." See [`gates/phase-0.md`](gates/phase-0.md).
+3. Revive/validate the evaluator (**Phase A**) — role-routed transport, reward/judge governance, a
+   cross-vendor cojudge, a baseline scorecard — **landing nothing**. See [`gates/phase-a.md`](gates/phase-a.md).
+4. Only then open **Phase B** (first real landing, prompt artifacts only) under the gated model.
+5. Run every gate as: *builder drafts → independent verifier reproduces + reviews the diff → operator
+   runs privileged steps → verifier post-checks the invariant and the seals.*
+
+## What Yassa deliberately does **not** do
+
+- It does not ship your evaluator's **held-out test set** — that's yours, kept secret, never committed
+  (publishing it destroys its value). This repo ships only the *contract* for one.
+- It does not unlock autonomy. Every phase is operator-gated; later rungs stay locked until earlier
+  ones close green with real evidence.
+- It does not assume a self-improving agent can be trusted with `sudo`, its own scoreboard, or its own
+  authority manifest. Those are the operator's, always.
+
+## Status
+
+Reference framework, v0.1. Distilled from a working Phase-0-and-Phase-A deployment (the evaluator keel
+revived, sealed, and live-verified with the never-move invariant held end to end). The roadmap's later
+phases (B-code, C+) are specified but, like in the source deployment, gated.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
