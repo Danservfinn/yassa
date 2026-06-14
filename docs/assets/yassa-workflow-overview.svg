@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Yassa governed RSI workflow</title>
+  <desc id="desc">Sense and propose submits candidates to a sealed evaluator keel; Evaluate, Gate, Act may land only allowed artifacts under human authority.</desc>
+  
+  <defs>
+    <style>
+      .bg{fill:#020617}.grid{stroke:#1e293b;stroke-width:.6}.title{fill:#e2e8f0;font:700 24px ui-monospace,SFMono-Regular,Menlo,monospace}.sub{fill:#94a3b8;font:12px ui-monospace,SFMono-Regular,Menlo,monospace}.label{fill:#e5e7eb;font:700 15px ui-monospace,SFMono-Regular,Menlo,monospace}.small{fill:#cbd5e1;font:11px ui-monospace,SFMono-Regular,Menlo,monospace}.tiny{fill:#94a3b8;font:9px ui-monospace,SFMono-Regular,Menlo,monospace}.box{rx:14;stroke-width:2}.cyan{fill:#083344;stroke:#22d3ee}.green{fill:#064e3b;stroke:#34d399}.violet{fill:#2e1065;stroke:#a78bfa}.amber{fill:#451a03;stroke:#fbbf24}.rose{fill:#4c0519;stroke:#fb7185}.slate{fill:#0f172a;stroke:#64748b}.dash{stroke-dasharray:7 5}.arrow{stroke:#38bdf8;stroke-width:2.6;fill:none;marker-end:url(#arrow)}.gatearrow{stroke:#fbbf24;stroke-width:2.4;fill:none;marker-end:url(#arrowAmber)}.redarrow{stroke:#fb7185;stroke-width:2.4;fill:none;marker-end:url(#arrowRose);stroke-dasharray:6 5}.muted{stroke:#64748b;stroke-width:1.4;fill:none;marker-end:url(#arrowMuted)}
+    </style>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" class="grid"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/></marker>
+    <marker id="arrowRose" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#fb7185"/></marker>
+    <marker id="arrowMuted" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect width="1200" height="680" class="bg"/><rect width="1200" height="680" fill="url(#grid)" opacity=".65"/>
+  <text x="48" y="52" class="title">Yassa: governed recursive self-improvement</text>
+  <text x="48" y="76" class="sub">Connect Sense → Propose to Evaluate → Gate → Act only behind a sealed evaluator keel the loop cannot rewrite.</text>
+
+  <rect x="54" y="132" width="270" height="180" class="box cyan"/>
+  <text x="82" y="172" class="label">Sense → Propose</text>
+  <text x="82" y="204" class="small">• observe agent behavior</text>
+  <text x="82" y="228" class="small">• draft prompts / skills</text>
+  <text x="82" y="252" class="small">• unprivileged loop principal</text>
+  <text x="82" y="284" class="tiny">Can read gates; cannot edit the keel.</text>
+
+  <rect x="454" y="110" width="292" height="228" class="box rose dash"/>
+  <text x="484" y="150" class="label">Sealed evaluator keel</text>
+  <text x="484" y="184" class="small">• role-routed transport</text>
+  <text x="484" y="208" class="small">• model pins + caps</text>
+  <text x="484" y="232" class="small">• reward + landing rule</text>
+  <text x="484" y="256" class="small">• judge envelope + canary</text>
+  <text x="484" y="280" class="small">• authority manifest</text>
+  <text x="484" y="312" class="tiny">root/group-owned + OS immutable; changed only in operator reseal windows.</text>
+
+  <rect x="876" y="132" width="270" height="180" class="box green"/>
+  <text x="904" y="172" class="label">Evaluate → Gate → Act</text>
+  <text x="904" y="204" class="small">• score candidates</text>
+  <text x="904" y="228" class="small">• check governance</text>
+  <text x="904" y="252" class="small">• maybe land allowlisted artifacts</text>
+  <text x="904" y="284" class="tiny">Fails closed on missing authority, caps, or seals.</text>
+
+  <path d="M324 222 C380 222 398 222 454 222" class="arrow"/><text x="350" y="207" class="tiny">candidate packet</text>
+  <path d="M746 222 C808 222 818 222 876 222" class="gatearrow"/><text x="776" y="207" class="tiny">verdict + gate</text>
+  <path d="M1011 312 C1011 402 795 448 630 448 C454 448 244 406 190 312" class="muted"/><text x="478" y="477" class="tiny">landed outcome feeds future observation, never direct scoreboard edits</text>
+
+  <rect x="122" y="408" width="230" height="110" class="box violet"/>
+  <text x="148" y="444" class="label">Held-out golden set</text>
+  <text x="148" y="474" class="small">private, out-of-tree, hashed</text>
+  <text x="148" y="498" class="tiny">Contract shipped; data never shipped.</text>
+  <path d="M352 454 C430 416 454 348 510 328" class="redarrow"/><text x="392" y="404" class="tiny">scorer-only discipline</text>
+
+  <rect x="458" y="400" width="284" height="120" class="box amber"/>
+  <text x="486" y="438" class="label">Authority manifest</text>
+  <text x="486" y="468" class="small">which phase is open?</text>
+  <text x="486" y="492" class="small">are landings allowed?</text>
+  <text x="486" y="516" class="tiny">operator opens one rung at a time</text>
+  <path d="M600 400 L600 338" class="gatearrow"/>
+
+  <rect x="848" y="408" width="230" height="110" class="box slate"/>
+  <text x="884" y="444" class="label">Append-only receipts</text>
+  <text x="884" y="474" class="small">hashes + aggregates only</text>
+  <text x="884" y="498" class="tiny">no secrets, no case bodies</text>
+  <path d="M963 408 L963 312" class="muted"/>
+</svg>
