@@ -30,6 +30,35 @@ safely connected —
 Wiring them together naively is how you get an agent that grades its own homework. Yassa connects
 them *only behind a keel the loop cannot tamper with.*
 
+## Workflow diagrams
+
+The diagrams below show the system at three levels: the runtime loop, the phase ladder, and the
+human-gated operating workflow.
+
+### 1. Governed RSI loop
+
+![Yassa governed RSI workflow](docs/assets/yassa-workflow-overview.svg)
+
+The unprivileged agent runtime may observe and propose, but every candidate crosses the sealed evaluator
+keel before it can become an allowed action. The keel owns the model routing, caps, reward composition,
+judge envelope, authority manifest, and receipt discipline.
+
+### 2. Phase ladder
+
+![Yassa phase ladder](docs/assets/yassa-phase-ladder.svg)
+
+Yassa opens capability one rung at a time. Phase 0 and Phase A make measurement trustworthy while landing
+nothing. Phase B-prompt is the first narrow landing phase; B-code and C+ remain locked until earlier gates
+close green.
+
+### 3. Gated two-session execution
+
+![Yassa gated two-session workflow](docs/assets/yassa-gated-execution.svg)
+
+A builder drafts, an independent verifier reproduces the evidence and reviews the diff, and the human
+operator performs privileged reseal/credential/label actions. The verifier then performs post-window
+TOCTOU checks before the next gate can proceed.
+
 ## The four load-bearing ideas
 
 1. **A sealed evaluator keel.** The thing that measures "is this better?" is made trustworthy and

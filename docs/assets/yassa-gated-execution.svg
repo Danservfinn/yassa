@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Yassa gated two-session workflow</title>
+  <desc id="desc">Builder drafts, verifier reproduces evidence and reviews diffs, operator performs privileged reseal steps, verifier post-checks.</desc>
+  
+  <defs>
+    <style>
+      .bg{fill:#020617}.grid{stroke:#1e293b;stroke-width:.6}.title{fill:#e2e8f0;font:700 24px ui-monospace,SFMono-Regular,Menlo,monospace}.sub{fill:#94a3b8;font:12px ui-monospace,SFMono-Regular,Menlo,monospace}.label{fill:#e5e7eb;font:700 15px ui-monospace,SFMono-Regular,Menlo,monospace}.small{fill:#cbd5e1;font:11px ui-monospace,SFMono-Regular,Menlo,monospace}.tiny{fill:#94a3b8;font:9px ui-monospace,SFMono-Regular,Menlo,monospace}.box{rx:14;stroke-width:2}.cyan{fill:#083344;stroke:#22d3ee}.green{fill:#064e3b;stroke:#34d399}.violet{fill:#2e1065;stroke:#a78bfa}.amber{fill:#451a03;stroke:#fbbf24}.rose{fill:#4c0519;stroke:#fb7185}.slate{fill:#0f172a;stroke:#64748b}.dash{stroke-dasharray:7 5}.arrow{stroke:#38bdf8;stroke-width:2.6;fill:none;marker-end:url(#arrow)}.gatearrow{stroke:#fbbf24;stroke-width:2.4;fill:none;marker-end:url(#arrowAmber)}.redarrow{stroke:#fb7185;stroke-width:2.4;fill:none;marker-end:url(#arrowRose);stroke-dasharray:6 5}.muted{stroke:#64748b;stroke-width:1.4;fill:none;marker-end:url(#arrowMuted)}
+    </style>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" class="grid"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/></marker>
+    <marker id="arrowRose" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#fb7185"/></marker>
+    <marker id="arrowMuted" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect width="1200" height="650" class="bg"/><rect width="1200" height="650" fill="url(#grid)" opacity=".65"/>
+  <text x="48" y="52" class="title">Gated two-session execution</text>
+  <text x="48" y="76" class="sub">No principal is both author and checker; privileged steps are human-only.</text>
+
+  <rect x="60" y="116" width="1080" height="120" class="box cyan" opacity=".85"/><text x="90" y="155" class="label">Builder / loop principal</text><text x="90" y="184" class="small">drafts candidate changes and receipts; cannot edit sealed surfaces</text>
+  <rect x="60" y="266" width="1080" height="120" class="box violet" opacity=".85"/><text x="90" y="305" class="label">Independent verifier</text><text x="90" y="334" class="small">reproduces commands, reviews unified diff for smuggled logic, checks invariant</text>
+  <rect x="60" y="416" width="1080" height="120" class="box amber" opacity=".85"/><text x="90" y="455" class="label">Human operator</text><text x="90" y="484" class="small">runs sudo, unlock/reseal, credentials, labels, and phase declarations</text>
+
+  <rect x="350" y="142" width="154" height="64" class="box slate"/><text x="376" y="170" class="small">1. Draft</text><text x="369" y="190" class="tiny">candidate + receipt</text>
+  <rect x="548" y="292" width="154" height="64" class="box slate"/><text x="570" y="320" class="small">2. Verify</text><text x="570" y="340" class="tiny">rerun + R5 diff</text>
+  <rect x="746" y="442" width="154" height="64" class="box slate"/><text x="768" y="470" class="small">3. Reseal</text><text x="766" y="490" class="tiny">privileged window</text>
+  <rect x="944" y="292" width="154" height="64" class="box slate"/><text x="960" y="320" class="small">4. Post-check</text><text x="966" y="340" class="tiny">TOCTOU + seals</text>
+
+  <path d="M504 174 C545 174 520 324 548 324" class="arrow"/><text x="506" y="236" class="tiny">gate request</text>
+  <path d="M702 324 C755 324 720 474 746 474" class="gatearrow"/><text x="696" y="400" class="tiny">cleared diff</text>
+  <path d="M900 474 C966 474 908 324 944 324" class="gatearrow"/><text x="907" y="402" class="tiny">installed hash</text>
+  <path d="M1098 324 C1140 324 1140 590 220 590 C166 590 162 206 350 174" class="muted"/><text x="504" y="615" class="tiny">if green, next gate; if invariant moves unexpectedly or seal breaks, stop as incident</text>
+
+  <rect x="196" y="550" width="268" height="54" class="box rose dash"/><text x="216" y="582" class="small">Never: loop/verifier gets sudo</text>
+  <rect x="496" y="550" width="260" height="54" class="box rose dash"/><text x="516" y="582" class="small">Never: RUN_ENABLED during unlock</text>
+  <rect x="788" y="550" width="266" height="54" class="box rose dash"/><text x="808" y="582" class="small">Never: receipts include secrets/data</text>
+</svg>
