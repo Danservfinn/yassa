@@ -33,7 +33,11 @@ them *only behind a keel the loop cannot tamper with.*
 ## Workflow diagrams
 
 The diagrams below show the system at three levels: the runtime loop, the phase ladder, and the
-human-gated operating workflow.
+human-gated operating workflow. For a single high-resolution overview, use the full one-page flowchart.
+
+### Full one-page flowchart
+
+![Yassa full flowchart](docs/assets/yassa-flowchart-highres.png)
 
 ### 1. Governed RSI loop
 
