@@ -115,9 +115,24 @@ TOCTOU checks before the next gate can proceed.
 
 ## Status
 
-Reference framework, v0.1. Distilled from a working Phase-0-and-Phase-A deployment (the evaluator keel
-revived, sealed, and live-verified with the never-move invariant held end to end). The roadmap's later
-phases (B-code, C+) are specified but, like in the source deployment, gated.
+Reference framework, v0.1 — distilled from a **live deployment now in Phase B-prompt** (the first
+landing phase). Proof-of-life, straight:
+
+- **Phase 0 + Phase A closed green:** the evaluator keel revived, sealed, and live-verified, with the
+  never-move invariant held end to end — measurement made trustworthy *before* any landing.
+- **Phase B-prompt is live, and it earned the doctrine its keep.** On the first live cycle the loop
+  produced a landing candidate — but the system detected the promoted artifact was **mislabeled** (a
+  provenance defect) and, instead of counting it, **rolled it back and refused to move the invariant.**
+  It then fixed the root cause, ran a keel-integrity drill (four repairs), and **re-landed cleanly**: a
+  properly-labeled candidate judged *eligible* and beating the prior baseline, with an independent
+  cross-vendor judge and cojudge in agreement, applied only under the operator's explicit authorization.
+  That clean landing now sits in its 7-day rollback window.
+- **The invariant is still `0`** — a provisional landing does not count until its window clears. The
+  first *counted* self-modification is one human-gated clearance away.
+
+The headline isn't the landing; it's that the system **destroyed a fake win first, on its own honesty
+rules, before booking a real one.** Later phases (B-code, C+) are specified but gated, exactly as the
+doctrine requires. See [`BUILDLOG.md`](BUILDLOG.md) for the dated arc.
 
 ## License
 
